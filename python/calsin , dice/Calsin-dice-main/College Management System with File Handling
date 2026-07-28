@@ -1,0 +1,335 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#define MAX_STUDENTS 100
+#define MAX_SUBJECTS 5
+#define FILENAME "students.dat"
+
+union Grade {
+    float gpa;
+    char grade_letter;
+};
+
+struct Student {
+    int id;
+    char name[50];
+    int age;
+    union Grade grade;
+    int grade_type;
+};
+
+// Function declarations
+void addStudent(struct Student *students[], int *count);
+void displayStudents(struct Student *students[], int count);
+void findStudent(struct Student *students[], int count);
+void updateStudent(struct Student *students[], int count);
+void deleteStudent(struct Student *students[], int *count);
+void saveToFile(struct Student *students[], int count);
+void loadFromFile(struct Student *students[], int *count);
+void displayMenu();
+
+int main() {
+    struct Student *students[MAX_STUDENTS];
+    int count = 0;
+    int choice;
+
+    printf("=== College Management System ===\n");
+    
+    // Load existing data from file at startup
+    loadFromFile(students, &count);
+    printf("Loaded %d students from file.\n", count);
+
+    while(1) {
+        displayMenu();
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch(choice) {
+            case 1:
+                addStudent(students, &count);
+                break;
+            case 2:
+                displayStudents(students, count);
+                break;
+            case 3:
+                findStudent(students, count);
+                break;
+            case 4:
+                updateStudent(students, count);
+                break;
+            case 5:
+                deleteStudent(students, &count);
+                break;
+            case 6:
+                // Save to file before exiting
+                saveToFile(students, count);
+                printf("Data saved to file. Exiting...\n");
+                for(int i = 0; i < count; i++) {
+                    free(students[i]);
+                }
+                exit(0);
+            case 7:
+                // Manual save option
+                saveToFile(students, count);
+                break;
+            case 8:
+                // Manual load option
+                loadFromFile(students, &count);
+                break;
+            default:
+                printf("Invalid choice! Please try again.\n");
+        }
+    }
+    return 0;
+}
+
+void displayMenu() {
+    printf("\n===== College Management System Menu =====\n");
+    printf("1. Add Student\n");
+    printf("2. Display All Students\n");
+    printf("3. Find Student\n");
+    printf("4. Update Student\n");
+    printf("5. Delete Student\n");
+    printf("6. Exit and Save\n");
+    printf("7. Save to File\n");
+    printf("8. Load from File\n");
+}
+
+// File Handling Functions
+
+void saveToFile(struct Student *students[], int count) {
+    FILE *fp = fopen(FILENAME, "wb");
+    if (fp == NULL) {
+        printf("Error: Could not open file for writing!\n");
+        return;
+    }
+
+    // Write the count first
+    fwrite(&count, sizeof(int), 1, fp);
+    
+    // Write each student record
+    for(int i = 0; i < count; i++) {
+        fwrite(students[i], sizeof(struct Student), 1, fp);
+    }
+    
+    fclose(fp);
+    printf("Successfully saved %d students to %s\n", count, FILENAME);
+}
+
+void loadFromFile(struct Student *students[], int *count) {
+    FILE *fp = fopen(FILENAME, "rb");
+    if (fp == NULL) {
+        printf("No existing data file found. Starting fresh.\n");
+        return;
+    }
+
+    // Free existing memory if any
+    for(int i = 0; i < *count; i++) {
+        free(students[i]);
+    }
+    
+    // Read the count
+    fread(count, sizeof(int), 1, fp);
+    
+    // Read each student record
+    for(int i = 0; i < *count; i++) {
+        students[i] = (struct Student*)malloc(sizeof(struct Student));
+        if (fread(students[i], sizeof(struct Student), 1, fp) != 1) {
+            printf("Error reading student data!\n");
+            break;
+        }
+    }
+    
+    fclose(fp);
+    printf("Successfully loaded %d students from %s\n", *count, FILENAME);
+}
+
+// Text file export function (additional feature)
+void exportToTextFile(struct Student *students[], int count) {
+    FILE *fp = fopen("students.txt", "w");
+    if (fp == NULL) {
+        printf("Error creating text file!\n");
+        return;
+    }
+
+    fprintf(fp, "=== Student Records Export ===\n");
+    fprintf(fp, "Total Students: %d\n\n", count);
+    
+    for(int i = 0; i < count; i++) {
+        fprintf(fp, "Student %d:\n", i+1);
+        fprintf(fp, "ID: %d\n", students[i]->id);
+        fprintf(fp, "Name: %s\n", students[i]->name);
+        fprintf(fp, "Age: %d\n", students[i]->age);
+        
+        if(students[i]->grade_type == 0) {
+            fprintf(fp, "GPA: %.2f\n", students[i]->grade.gpa);
+        } else {
+            fprintf(fp, "Grade Letter: %c\n", students[i]->grade.grade_letter);
+        }
+        fprintf(fp, "-------------------\n");
+    }
+    
+    fclose(fp);
+    printf("Student data exported to students.txt\n");
+}
+
+// Modified CRUD functions with auto-save option
+
+void addStudent(struct Student *students[], int *count) {
+    if(*count >= MAX_STUDENTS) {
+        printf("Maximum student capacity reached!\n");
+        return;
+    }
+
+    students[*count] = (struct Student*)malloc(sizeof(struct Student));
+
+    printf("\nEnter Student ID: ");
+    scanf("%d", &students[*count]->id);
+
+    printf("Enter Name: ");
+    scanf(" %[^\n]", students[*count]->name);
+
+    printf("Enter Age: ");
+    scanf("%d", &students[*count]->age);
+
+    printf("Enter Grade Type (0 for GPA, 1 for Grade Letter): ");
+    scanf("%d", &students[*count]->grade_type);
+
+    if(students[*count]->grade_type == 0) {
+        printf("Enter GPA: ");
+        scanf("%f", &students[*count]->grade.gpa);
+    } else {
+        printf("Enter Grade Letter: ");
+        scanf(" %c", &students[*count]->grade.grade_letter);
+    }
+
+    (*count)++;
+    printf("Student added successfully!\n");
+    
+    // Auto-save after adding
+    saveToFile(students, *count);
+}
+
+void updateStudent(struct Student *students[], int count) {
+    if(count == 0) {
+        printf("No students to update!\n");
+        return;
+    }
+
+    int searchId;
+    printf("Enter Student ID to update: ");
+    scanf("%d", &searchId);
+
+    for(int i = 0; i < count; i++) {
+        if(students[i]->id == searchId) {
+            printf("\nCurrent Details:\n");
+            printf("ID: %d\n", students[i]->id);
+            printf("Name: %s\n", students[i]->name);
+            printf("Age: %d\n", students[i]->age);
+
+            printf("\nEnter new name: ");
+            scanf(" %[^\n]", students[i]->name);
+
+            printf("Enter new age: ");
+            scanf("%d", &students[i]->age);
+
+            printf("Enter new grade type (0 for GPA, 1 for Grade Letter): ");
+            scanf("%d", &students[i]->grade_type);
+
+            if(students[i]->grade_type == 0) {
+                printf("Enter new GPA: ");
+                scanf("%f", &students[i]->grade.gpa);
+            } else {
+                printf("Enter new Grade Letter: ");
+                scanf(" %c", &students[i]->grade.grade_letter);
+            }
+
+            printf("Student updated successfully!\n");
+            
+            // Auto-save after update
+            saveToFile(students, count);
+            return;
+        }
+    }
+    printf("Student with ID %d not found!\n", searchId);
+}
+
+void deleteStudent(struct Student *students[], int *count) {
+    if(*count == 0) {
+        printf("No students to delete!\n");
+        return;
+    }
+
+    int searchId;
+    printf("Enter Student ID to delete: ");
+    scanf("%d", &searchId);
+
+    for(int i = 0; i < *count; i++) {
+        if(students[i]->id == searchId) {
+            free(students[i]);
+
+            for(int j = i; j < *count - 1; j++) {
+                students[j] = students[j+1];
+            }
+            (*count)--;
+            printf("Student deleted successfully!\n");
+            
+            // Auto-save after deletion
+            saveToFile(students, *count);
+            return;
+        }
+    }
+    printf("Student with ID %d not found!\n", searchId);
+}
+
+// displayStudents and findStudent functions remain the same
+void displayStudents(struct Student *students[], int count) {
+    if(count == 0) {
+        printf("No students to display!\n");
+        return;
+    }
+
+    printf("\n=== All Students ===\n");
+    for(int i = 0; i < count; i++) {
+        printf("\nStudent %d:\n", i+1);
+        printf("ID: %d\n", students[i]->id);
+        printf("Name: %s\n", students[i]->name);
+        printf("Age: %d\n", students[i]->age);
+
+        if(students[i]->grade_type == 0) {
+            printf("GPA: %.2f\n", students[i]->grade.gpa);
+        } else {
+            printf("Grade Letter: %c\n", students[i]->grade.grade_letter);
+        }
+        printf("-------------------");
+    }
+}
+
+void findStudent(struct Student *students[], int count) {
+    if(count == 0) {
+        printf("No students to search!\n");
+        return;
+    }
+
+    int searchId;
+    printf("Enter Student ID to search: ");
+    scanf("%d", &searchId);
+
+    for(int i = 0; i < count; i++) {
+        if(students[i]->id == searchId) {
+            printf("\nStudent Found:\n");
+            printf("ID: %d\n", students[i]->id);
+            printf("Name: %s\n", students[i]->name);
+            printf("Age: %d\n", students[i]->age);
+
+            if(students[i]->grade_type == 0) {
+                printf("GPA: %.2f\n", students[i]->grade.gpa);
+            } else {
+                printf("Grade Letter: %c\n", students[i]->grade.grade_letter);
+            }
+            return;
+        }
+    }
+    printf("Student with ID %d not found!\n", searchId);
+}
