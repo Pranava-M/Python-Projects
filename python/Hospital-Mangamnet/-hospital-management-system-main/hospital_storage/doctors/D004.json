@@ -1,0 +1,19 @@
+{
+  "id": "D004",
+  "name": "Dr. Emily Davis",
+  "contact": "1234567893",
+  "address": "123 Hospital St, Medical City",
+  "dob": "1980-01-01",
+  "gender": "Female",
+  "specialization": "Orthopedics",
+  "license_no": "LICD004",
+  "qualification": "MS Orthopedics",
+  "department": null,
+  "shift": "Morning",
+  "salary": 0,
+  "patients_assigned": [],
+  "available": true,
+  "consultation_fee": 700.0,
+  "experience": 0,
+  "created_date": "2026-12-18 10:18:55"
+}

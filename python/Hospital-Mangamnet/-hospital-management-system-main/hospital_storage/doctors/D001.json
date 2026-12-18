@@ -1,0 +1,19 @@
+{
+  "id": "D001",
+  "name": "Dr. John Smith",
+  "contact": "1234567890",
+  "address": "123 Hospital St, Medical City",
+  "dob": "1980-01-01",
+  "gender": "Male",
+  "specialization": "Cardiology",
+  "license_no": "LICD001",
+  "qualification": "MD, DM Cardiology",
+  "department": null,
+  "shift": "Morning",
+  "salary": 0,
+  "patients_assigned": [],
+  "available": true,
+  "consultation_fee": 800.0,
+  "experience": 0,
+  "created_date": "2026-12-18 10:18:55"
+}

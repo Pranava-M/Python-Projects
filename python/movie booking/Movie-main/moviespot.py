@@ -87,6 +87,9 @@ class SeatSelection:
                 btn = tk.Button(grid_frame, text=f"{col+1}", width=3,
                                command=lambda r=row, c=col: self.toggle_seat(r, c))
                 btn.grid(row=row+1, column=col+1, padx=2, pady=2)
+                # Remember the platform's normal button colour so a deselected seat can return to it
+                # ('SystemButtonFace' only exists on Windows).
+                self.free_seat_color = btn.cget('bg')
                 if not self.seats[row][col]:
                     btn.config(state=tk.DISABLED, bg='#ff9999')
                 self.buttons.append(btn)
@@ -107,7 +110,7 @@ class SeatSelection:
         
         if seat_id in self.selected_seats:
             self.selected_seats.remove(seat_id)
-            btn.config(bg='SystemButtonFace' if self.seats[row][col] else '#ff9999')
+            btn.config(bg=self.free_seat_color if self.seats[row][col] else '#ff9999')
         else:
             if len(self.selected_seats) >= 10:
                 messagebox.showwarning("Limit Exceeded", "Max 10 seats per booking")

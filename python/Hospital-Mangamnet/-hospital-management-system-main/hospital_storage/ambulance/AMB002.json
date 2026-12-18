@@ -1,0 +1,11 @@
+{
+  "id": "AMB002",
+  "driver_name": "Suresh Patel",
+  "contact": "9876543211",
+  "vehicle_number": "KA01CD5678",
+  "vehicle_type": "Basic",
+  "status": "Available",
+  "current_location": "",
+  "last_maintenance": null,
+  "next_maintenance": null
+}

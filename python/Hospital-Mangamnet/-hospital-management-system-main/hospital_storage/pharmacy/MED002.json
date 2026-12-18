@@ -1,0 +1,12 @@
+{
+  "medicine_id": "MED002",
+  "name": "Amoxicillin",
+  "manufacturer": "PharmaPlus",
+  "price": 120.0,
+  "quantity": 500,
+  "expiry_date": "2025-12-31",
+  "category": "Antibiotic",
+  "prescription_required": false,
+  "supplier": "",
+  "batch_number": ""
+}

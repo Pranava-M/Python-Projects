@@ -1,0 +1,12 @@
+{
+  "number": "R011",
+  "room_type": "General",
+  "capacity": 2,
+  "rate_per_day": 2000.0,
+  "floor": 2,
+  "wing": "A",
+  "available": true,
+  "current_patients": [],
+  "nurse_assigned": null,
+  "amenities": []
+}

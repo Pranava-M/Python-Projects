@@ -1,0 +1,11 @@
+{
+  "id": "AMB003",
+  "driver_name": "Anita Sharma",
+  "contact": "9876543212",
+  "vehicle_number": "KA01EF9012",
+  "vehicle_type": "Mobile ICU",
+  "status": "Available",
+  "current_location": "",
+  "last_maintenance": null,
+  "next_maintenance": null
+}

@@ -961,7 +961,15 @@ class HospitalGUI:
         self.root = root
         self.root.title("Advanced Hospital Management System")
         self.root.geometry("1400x800")
-        self.root.state('zoomed')
+        # Maximise the window. 'zoomed' only exists on Windows (and macOS Aqua); Linux uses the
+        # '-zoomed' attribute. Calling state('zoomed') there crashed the app at start-up.
+        try:
+            self.root.state('zoomed')
+        except tk.TclError:
+            try:
+                self.root.attributes('-zoomed', True)
+            except tk.TclError:
+                pass  # leave the default window size
         
         # Configure styles
         self.style = ttk.Style()

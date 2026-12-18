@@ -1,0 +1,10 @@
+{
+  "id": "DEP004",
+  "name": "Orthopedics",
+  "description": "Bone and joint diseases",
+  "head_doctor": "D004",
+  "doctors": [],
+  "nurses": [],
+  "rooms": [],
+  "services": []
+}

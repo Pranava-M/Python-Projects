@@ -1,0 +1,12 @@
+{
+  "medicine_id": "MED003",
+  "name": "Atorvastatin",
+  "manufacturer": "HealthCare",
+  "price": 80.0,
+  "quantity": 300,
+  "expiry_date": "2025-12-31",
+  "category": "Cardiac",
+  "prescription_required": false,
+  "supplier": "",
+  "batch_number": ""
+}

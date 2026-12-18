@@ -1,0 +1,10 @@
+{
+  "id": "DEP001",
+  "name": "Cardiology",
+  "description": "Heart and cardiovascular diseases",
+  "head_doctor": "D001",
+  "doctors": [],
+  "nurses": [],
+  "rooms": [],
+  "services": []
+}

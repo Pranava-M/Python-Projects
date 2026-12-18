@@ -1,0 +1,12 @@
+{
+  "medicine_id": "MED004",
+  "name": "Insulin",
+  "manufacturer": "Diabeto",
+  "price": 450.0,
+  "quantity": 200,
+  "expiry_date": "2025-12-31",
+  "category": "Diabetes",
+  "prescription_required": false,
+  "supplier": "",
+  "batch_number": ""
+}

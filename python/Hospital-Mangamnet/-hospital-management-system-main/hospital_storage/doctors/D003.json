@@ -1,0 +1,19 @@
+{
+  "id": "D003",
+  "name": "Dr. Mike Brown",
+  "contact": "1234567892",
+  "address": "123 Hospital St, Medical City",
+  "dob": "1980-01-01",
+  "gender": "Male",
+  "specialization": "Pediatrics",
+  "license_no": "LICD003",
+  "qualification": "MD, DCH",
+  "department": null,
+  "shift": "Morning",
+  "salary": 0,
+  "patients_assigned": [],
+  "available": true,
+  "consultation_fee": 600.0,
+  "experience": 0,
+  "created_date": "2026-12-18 10:18:55"
+}

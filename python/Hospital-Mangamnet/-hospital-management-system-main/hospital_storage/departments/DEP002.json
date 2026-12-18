@@ -1,0 +1,10 @@
+{
+  "id": "DEP002",
+  "name": "Neurology",
+  "description": "Brain and nervous system disorders",
+  "head_doctor": "D002",
+  "doctors": [],
+  "nurses": [],
+  "rooms": [],
+  "services": []
+}

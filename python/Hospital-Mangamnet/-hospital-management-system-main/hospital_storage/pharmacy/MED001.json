@@ -1,0 +1,12 @@
+{
+  "medicine_id": "MED001",
+  "name": "Paracetamol",
+  "manufacturer": "MediCorp",
+  "price": 50.0,
+  "quantity": 1000,
+  "expiry_date": "2025-12-31",
+  "category": "Analgesic",
+  "prescription_required": false,
+  "supplier": "",
+  "batch_number": ""
+}
