@@ -1,7 +1,7 @@
 # Python Projects
 
 A collection of my early Python projects, written while learning the language: desktop GUIs with Tkinter, file
-handling and game logic. Each folder runs on its own with the standard library.
+handling and game logic. Each folder runs on its own, on Windows, macOS and Linux.
 
 | Project | Description |
 | --- | --- |
@@ -12,13 +12,27 @@ handling and game logic. Each folder runs on its own with the standard library.
 
 ## Running a project
 
-Requires Python 3.8 or newer. No third-party packages are needed.
+Requires Python 3.8 or newer with Tkinter (included with the standard Windows and macOS installers; on
+Debian/Ubuntu run `sudo apt install python3-tk`). CineBook also needs NumPy.
 
 ```bash
 git clone https://github.com/Pranava-M/Python-Projects.git
-cd "Python-Projects/python/<project folder>"
+cd Python-Projects
+pip install -r requirements.txt
+cd "python/<project folder>"
 python <file>.py        # for example: python 2024game.py
 ```
+
+## Tests
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest -q          # on Linux without a desktop: xvfb-run -a python -m pytest -q
+```
+
+The tests check every 2048 move against an independent implementation of the rules on thousands of random boards,
+drive the calculator's buttons and keyboard input, select and deselect CineBook seats, save and reload movie data,
+and start the hospital app. CI runs them on every pull request under a virtual display.
 
 ---
 

@@ -1,0 +1,19 @@
+{
+  "id": "D005",
+  "name": "Dr. Robert Wilson",
+  "contact": "1234567894",
+  "address": "123 Hospital St, Medical City",
+  "dob": "1980-01-01",
+  "gender": "Male",
+  "specialization": "Dermatology",
+  "license_no": "LICD005",
+  "qualification": "MD Dermatology",
+  "department": null,
+  "shift": "Morning",
+  "salary": 0,
+  "patients_assigned": [],
+  "available": true,
+  "consultation_fee": 550.0,
+  "experience": 0,
+  "created_date": "2026-12-18 10:18:55"
+}

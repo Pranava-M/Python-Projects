@@ -1,0 +1,17 @@
+{
+  "number": "R028",
+  "room_type": "Private",
+  "capacity": 1,
+  "rate_per_day": 5000.0,
+  "floor": 5,
+  "wing": "C",
+  "available": true,
+  "current_patients": [],
+  "nurse_assigned": null,
+  "amenities": [
+    "TV",
+    "AC",
+    "Private Bathroom",
+    "WiFi"
+  ]
+}

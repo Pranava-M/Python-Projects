@@ -1,0 +1,17 @@
+{
+  "number": "R002",
+  "room_type": "ICU",
+  "capacity": 1,
+  "rate_per_day": 8000.0,
+  "floor": 1,
+  "wing": "B",
+  "available": true,
+  "current_patients": [],
+  "nurse_assigned": null,
+  "amenities": [
+    "Ventilator",
+    "Monitor",
+    "Oxygen",
+    "Suction"
+  ]
+}

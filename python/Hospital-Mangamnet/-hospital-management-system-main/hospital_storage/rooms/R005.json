@@ -1,0 +1,17 @@
+{
+  "number": "R005",
+  "room_type": "Emergency",
+  "capacity": 1,
+  "rate_per_day": 10000.0,
+  "floor": 1,
+  "wing": "E",
+  "available": true,
+  "current_patients": [],
+  "nurse_assigned": null,
+  "amenities": [
+    "Emergency Equipment",
+    "Monitor",
+    "Oxygen",
+    "Defibrillator"
+  ]
+}

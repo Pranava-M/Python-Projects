@@ -136,8 +136,9 @@ class ScientificCalculator(tk.Tk):
             self.backspace()
         elif value == '=':
             self.calculate_result()
-        elif value in ['+', '-', '×', '÷', '^']:
-            self.set_operation(value)
+        elif value in ['+', '-', '×', '÷', '^', '*', '/']:
+            # '*' and '/' come from the keyboard; treat them like the × and ÷ buttons
+            self.set_operation({'*': '×', '/': '÷'}.get(value, value))
         else:
             self.add_to_display(value)
 
@@ -217,14 +218,16 @@ class ScientificCalculator(tk.Tk):
         if self.operation and self.first_number is not None and self.current_input:
             try:
                 second_number = float(self.current_input)
+                # Compute only the chosen operation. Building every result up front meant
+                # "5 + 0" raised "Division by zero" from the unused 5 / 0.
                 operations = {
-                    '+': self.first_number + second_number,
-                    '-': self.first_number - second_number,
-                    '*': self.first_number * second_number,
-                    '/': self.first_number / second_number,
-                    '^': self.first_number ** second_number
+                    '+': lambda a, b: a + b,
+                    '-': lambda a, b: a - b,
+                    '*': lambda a, b: a * b,
+                    '/': lambda a, b: a / b,
+                    '^': lambda a, b: a ** b,
                 }
-                result = operations[self.operation]
+                result = operations[self.operation](self.first_number, second_number)
                 full_expression = f"{self.first_number} {self.operation} {second_number} = {result}"
                 self.current_input = str(result)
                 self.update_display()
@@ -239,6 +242,8 @@ class ScientificCalculator(tk.Tk):
 
     def update_history(self, entry):
         self.history.append(entry)
+        # The panel is read-only between updates; a disabled Text widget ignores insert().
+        self.history_text.configure(state='normal')
         self.history_text.insert(tk.END, entry + "\n")
         self.history_text.see(tk.END)
         self.history_text.configure(state='disabled')

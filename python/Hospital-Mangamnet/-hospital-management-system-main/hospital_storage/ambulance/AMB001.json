@@ -1,0 +1,11 @@
+{
+  "id": "AMB001",
+  "driver_name": "Raj Kumar",
+  "contact": "9876543210",
+  "vehicle_number": "KA01AB1234",
+  "vehicle_type": "Advanced",
+  "status": "Available",
+  "current_location": "",
+  "last_maintenance": null,
+  "next_maintenance": null
+}

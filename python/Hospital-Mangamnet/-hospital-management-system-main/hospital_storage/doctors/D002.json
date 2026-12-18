@@ -1,0 +1,19 @@
+{
+  "id": "D002",
+  "name": "Dr. Sarah Johnson",
+  "contact": "1234567891",
+  "address": "123 Hospital St, Medical City",
+  "dob": "1980-01-01",
+  "gender": "Female",
+  "specialization": "Neurology",
+  "license_no": "LICD002",
+  "qualification": "MD, DM Neurology",
+  "department": null,
+  "shift": "Morning",
+  "salary": 0,
+  "patients_assigned": [],
+  "available": true,
+  "consultation_fee": 900.0,
+  "experience": 0,
+  "created_date": "2026-12-18 10:18:55"
+}

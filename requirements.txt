@@ -1,0 +1,2 @@
+# CineBook needs NumPy; the other projects use only the standard library (Tkinter included)
+numpy>=1.24

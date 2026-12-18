@@ -1,6 +1,40 @@
 # ==== Importing all necessary libraries
 from tkinter import *
 import random
+
+
+def slide_line(line):
+    """Slide one row of 4 tiles toward index 0, merging equal neighbours once. Returns (row, points)."""
+    tiles = [value for value in line if value]
+    merged, points, i = [], 0, 0
+    while i < len(tiles):
+        if i + 1 < len(tiles) and tiles[i] == tiles[i + 1]:
+            merged.append(tiles[i] * 2)
+            points += tiles[i] * 2
+            i += 2
+        else:
+            merged.append(tiles[i])
+            i += 1
+    return merged + [0] * (len(line) - len(merged)), points
+
+
+def move_board(board, direction):
+    """Return (new_board, points) for a move Up, Down, Left or Right. The input board is not changed."""
+    size = len(board)
+    new_board = [row[:] for row in board]
+    points = 0
+    for k in range(size):
+        cells = {
+            "Left": [(k, j) for j in range(size)],
+            "Right": [(k, size - 1 - j) for j in range(size)],
+            "Up": [(j, k) for j in range(size)],
+            "Down": [(size - 1 - j, k) for j in range(size)],
+        }[direction]
+        line, gained = slide_line([board[r][c] for r, c in cells])
+        points += gained
+        for (r, c), value in zip(cells, line):
+            new_board[r][c] = value
+    return new_board, points
 # ==== creating main class
 class Play_2048(Tk):
 
@@ -101,122 +135,26 @@ class Play_2048(Tk):
     def show_number(self, row, column, a, b, c, d, num):
         bg_color = {'2': '#eee4da', '4': '#ede0c8', '8': '#edc850', '16': '#edc53f', '32': '#f67c5f', '64': '#f65e3b', '128': '#edcf72', '256': '#edcc61', '512': '#f2b179', '1024': '#f59563', '2048': '#edc22e',}
         color = {'2': '#776e65', '4': '#f9f6f2', '8': '#f9f6f2', '16': '#f9f6f2', '32': '#f9f6f2', '64': '#f9f6f2', '128': '#f9f6f2', '256': '#f9f6f2', '512': '#776e65', '1024': '#f9f6f2', '2048': '#f9f6f2', }
-        self.square[row, column] = self.canvas.create_rectangle(a, b, c, d, fill=bg_color[str(num)], tags="rect", outline="")
-        self.canvas.create_text((a + c) / 2, (b + d) / 2, font=("Arial", 36), fill=color[str(num)], text=str(num))
+        # Tiles above 2048 (you can keep playing after winning) use the 2048 colours
+        self.square[row, column] = self.canvas.create_rectangle(a, b, c, d, fill=bg_color.get(str(num), '#3c3a32'), tags="rect", outline="")
+        self.canvas.create_text((a + c) / 2, (b + d) / 2, font=("Arial", 36 if num < 1024 else 28), fill=color.get(str(num), '#f9f6f2'), text=str(num))
 
     # ==== moves by user
     def moves(self, event):
-
-        if event.keysym == 'Down':
-            for j in range(0, 4):
-                shift = 0
-                for i in range(3, -1, -1):
-                    if self.game_board[i][j] == 0:
-                        shift += 1
-                    else:
-                        if i - 1 >= 0 and self.game_board[i - 1][j] == self.game_board[i][j]:
-                            self.game_board[i][j] *= 2
-                            self.score += self.game_board[i][j]
-                            self.game_board[i - 1][j] = 0
-                        elif i - 2 >= 0 and self.game_board[i - 1][j] == 0 and self.game_board[i - 2][j] == self.game_board[i][j]:
-                            self.game_board[i][j] *= 2
-                            self.score += self.game_board[i][j]
-                            self.game_board[i - 2][j] = 0
-                        elif i == 3 and self.game_board[2][j] + self.game_board[1][j] == 0 and self.game_board[0][j] == self.game_board[3][
-                            j]:
-                            self.game_board[3][j] *= 2
-                            self.score += self.game_board[3][j]
-                            self.game_board[0][j] = 0
-                        if shift > 0:
-                            self.game_board[i + shift][j] = self.game_board[i][j]
-                            self.game_board[i][j] = 0
-            self.show_board()
-            self.new_tiles()
-            self.game_over()
-        elif event.keysym == 'Right':
-            for i in range(0, 4):
-                shift = 0
-                for j in range(3, -1, -1):
-                    if self.game_board[i][j] == 0:
-                        shift += 1
-                    else:
-                        if j - 1 >= 0 and self.game_board[i][j - 1] == self.game_board[i][j]:
-                            self.game_board[i][j] *= 2
-                            self.score += self.game_board[i][j]
-                            self.game_board[i][j - 1] = 0
-                        elif j - 2 >= 0 and self.game_board[i][j - 1] == 0 and self.game_board[i][j - 2] == self.game_board[i][j]:
-                            self.game_board[i][j] *= 2
-                            self.score += self.game_board[i][j]
-                            self.game_board[i][j - 2] = 0
-                        elif j == 3 and self.game_board[i][2] + self.game_board[i][1] == 0 and self.game_board[0][j] == self.game_board[3][
-                            j]:
-                            self.game_board[i][3] *= 2
-                            self.score += self.game_board[i][3]
-                            self.game_board[i][0] = 0
-                        if shift > 0:
-                            self.game_board[i][j + shift] = self.game_board[i][j]
-                            self.game_board[i][j] = 0
-            self.show_board()
-            self.new_tiles()
-            self.game_over()
-        elif event.keysym == 'Left':
-            for i in range(0, 4):
-                shift = 0
-                for j in range(0, 4):
-                    if self.game_board[i][j] == 0:
-                        shift += 1
-                    else:
-                        if j + 1 < 4 and self.game_board[i][j + 1] == self.game_board[i][j]:
-                            self.game_board[i][j] *= 2
-                            self.score += self.game_board[i][j]
-                            self.game_board[i][j + 1] = 0
-                        elif j + 2 < 4 and self.game_board[i][j + 1] == 0 and self.game_board[i][j + 2] == self.game_board[i][j]:
-                            self.game_board[i][j] *= 2
-                            self.score += self.game_board[i][j]
-                            self.game_board[i][j + 2] = 0
-                        elif j == 0 and self.game_board[i][1] + self.game_board[i][2] == 0 and self.game_board[i][3] == self.game_board[i][
-                            0]:
-                            self.game_board[i][0] *= 2
-                            self.score += self.game_board[i][0]
-                            self.game_board[i][3] = 0
-                        if shift > 0:
-                            self.game_board[i][j - shift] = self.game_board[i][j]
-                            self.game_board[i][j] = 0
-            self.show_board()
-            self.new_tiles()
-            self.game_over()
-        elif event.keysym == 'Up':
-            for j in range(0, 4):
-                shift = 0
-                for i in range(0, 4):
-                    if self.game_board[i][j] == 0:
-                        shift += 1
-                    else:
-                        if i + 1 < 4 and self.game_board[i + 1][j] == self.game_board[i][j]:
-                            self.game_board[i][j] *= 2
-                            self.score += self.game_board[i][j]
-                            self.game_board[i + 1][j] = 0
-                        elif i + 2 < 4 and self.game_board[i + 1][j] == 0 and self.game_board[i + 2][j] == self.game_board[i][j]:
-                            self.game_board[i][j] *= 2
-                            self.score += self.game_board[i][j]
-                            self.game_board[i + 2][j] = 0
-                        elif i == 0 and self.game_board[1][j] + self.game_board[2][j] == 0 and self.game_board[3][j] == self.game_board[0][
-                            j]:
-                            self.game_board[0][j] *= 2
-                            self.score += self.game_board[0][j]
-                            self.game_board[3][j] = 0
-                        if shift > 0:
-                            self.game_board[i - shift][j] = self.game_board[i][j]
-                            self.game_board[i][j] = 0
-            self.show_board()
-            self.new_tiles()
-            self.game_over()
-
+        if event.keysym not in ("Up", "Down", "Left", "Right"):
+            return
+        new_board, gained = move_board(self.game_board, event.keysym)
+        if new_board == self.game_board:
+            return  # nothing moved: no new tile, as in the original game
+        self.game_board = new_board
+        self.score += gained
+        self.show_board()
+        self.new_tiles()
+        self.game_over()
         self.game_score.set(str(self.score))
         if self.score > self.high_score:
             self.high_score = self.score
             self.highest_score.set(str(self.high_score))
-
     # ==== to create new game
     def new_game(self):
         self.score = 0

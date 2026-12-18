@@ -1,0 +1,12 @@
+{
+  "medicine_id": "MED005",
+  "name": "Ventolin",
+  "manufacturer": "AsthmaCare",
+  "price": 280.0,
+  "quantity": 150,
+  "expiry_date": "2025-12-31",
+  "category": "Respiratory",
+  "prescription_required": false,
+  "supplier": "",
+  "batch_number": ""
+}

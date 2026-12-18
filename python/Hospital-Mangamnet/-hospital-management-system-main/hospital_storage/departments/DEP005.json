@@ -1,0 +1,10 @@
+{
+  "id": "DEP005",
+  "name": "Dermatology",
+  "description": "Skin and related diseases",
+  "head_doctor": "D005",
+  "doctors": [],
+  "nurses": [],
+  "rooms": [],
+  "services": []
+}

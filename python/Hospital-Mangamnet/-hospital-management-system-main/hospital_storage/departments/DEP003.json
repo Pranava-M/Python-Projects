@@ -1,0 +1,10 @@
+{
+  "id": "DEP003",
+  "name": "Pediatrics",
+  "description": "Child healthcare",
+  "head_doctor": "D003",
+  "doctors": [],
+  "nurses": [],
+  "rooms": [],
+  "services": []
+}

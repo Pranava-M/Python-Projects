@@ -1,0 +1,12 @@
+{
+  "number": "R009",
+  "room_type": "Semi-Private",
+  "capacity": 1,
+  "rate_per_day": 3500.0,
+  "floor": 2,
+  "wing": "D",
+  "available": true,
+  "current_patients": [],
+  "nurse_assigned": null,
+  "amenities": []
+}
